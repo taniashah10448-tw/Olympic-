@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <title>Document</title>
+</head>
+<body>
+    <style>
+     /* =====================
+   GLOBAL
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8fefe;
+    color: #055B5C;
+}
+
+  
+
+/* ================== NAVBAR ================== */
+.navbar {
+  background-color: #055B5C !important;
+  padding: 12px 20px;
+}
+
+.navbar img {
+  border-radius: 50%;
+}
+
+.navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #6EC6CA !important;
+}
+
+.dropdown-menu {
+  background-color: #08979D;
+  border: none;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #fff;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #6EC6CA;
+  color: #055B5C;
+}
+
+
+/* ================= FOOTER ================= */
+.olympic-footer {
+  background: #055B5C;
+  color: #ffffff;
+  padding: 40px 20px 20px;
+}
+
+.footer-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.footer-brand h2,
+.footer-col h3 {
+  color: #6EC6CA;
+}
+
+.footer-col a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #6EC6CA;
+}
+
+.footer-bottom {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #08979D;
+  text-align: center;
+}
+
+.footer-bottom a {
+  color: #fff;
+  margin: 0 8px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #6EC6CA;
+}
+
+
+  :root {
+  --primary: #055B5C;
+  --secondary: #08979D;
+  --accent: #6EC6CA;
+  --light-bg: #f7f7fb;
+}
+
+/* ------------------ FAQ Section ------------------ */
+.faq-section {
+  background: var(--light-bg);
+  padding: 60px 20px;
+  font-family: 'Arial', sans-serif;
+  color: var(--primary);
+}
+
+.faq-section .section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  color: var(--primary);
+  position: relative;
+}
+
+.faq-section .section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Grid Layout */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* FAQ Card */
+.faq-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faq-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Question */
+.faq-question {
+  padding: 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--secondary);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Toggle Button (+ / -) */
+.faq-question .toggle-btn {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+/* Answer */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  background: #f0f8ff;
+  color: var(--primary);
+  transition: all 0.4s ease;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border-top: 1px solid var(--accent);
+}
+
+/* Answer Open */
+.faq-card.open .faq-answer {
+  max-height: 500px; /* enough for content */
+  padding: 15px 20px;
+}
+
+/* Toggle rotation when open */
+.faq-card.open .toggle-btn {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-section {
+    padding: 40px 15px;
+  }
+
+  .faq-question {
+    font-size: 0.95rem;
+  }
+
+  .faq-answer {
+    font-size: 0.9rem;
+  }
+}
+   /* ================== LOGO HOVER EFFECT ================== */
+.navbar img {
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border-radius: 100px;
+}
+
+.navbar img:hover {
+  transform: scale(1.1) rotate(-3deg);
+  box-shadow: 0 8px 20px rgba(110, 198, 202, 0.6);
+}
+   
+
+</style>
+
+       <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+     <div class="header">
+     <div class="col-12"> <img src="images/logo3.jpg" width="100px" height="100px" alt="logo"> 
+    </div>
+    </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">About us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="athletes.html">Athletes</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="news.html">News</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="events.html">Events</a></li>
+             <li><a class="dropdown-item" href="games.html">Games</a></li>
+            <li><a class="dropdown-item" href="statistics.html">Statistics</a></li> 
+            <li><a class="dropdown-item" href="history.html">History</a></li>
+            <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+          </ul>
+        </li>
+    </div>
+  </div>
+</nav> 
+
+   
+    <!-- -------------------- FAQ Section -------------------- -->
+<section class="faq-section">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="faq-grid">
+
+      <div class="faq-card">
+        <div class="faq-question">
+          What are the Olympic Games?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>The Olympic Games are the world’s largest international sports event where athletes from different countries compete and showcase their skills and sportsmanship.</p>
+          <p><strong>Learn More:</strong> The Games promote global unity, fair competition, and inspire millions to participate in sports.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-question">
+          When did the Olympic Games begin?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>The Ancient Olympic Games first started in 776 BC in Greece. The Modern Olympic Games were first held in 1896 in Athens, Greece.</p>
+          <p><strong>Learn More:</strong> Modern Olympics were revived by Pierre de Coubertin to encourage international friendship and physical education.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-question">
+          What is the difference between Summer and Winter Olympics?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Summer Olympics mainly feature athletics, swimming, gymnastics, and team sports, while Winter Olympics include skiing, ice skating, ice hockey, and other snow sports.</p>
+          <p><strong>Learn More:</strong> Summer Olympics are generally larger in scale with more events and participants, whereas Winter Olympics focus on snow and ice competitions.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-question">
+          Why are Olympic medals awarded?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Medals are awarded to the top 3 athletes in each event: Gold for 1st place, Silver for 2nd place, and Bronze for 3rd place, recognizing their outstanding performance.</p>
+          <p><strong>Learn More:</strong> Winning a medal is a symbol of excellence, perseverance, and dedication in the athlete’s career.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-question">
+          Who can participate in the Olympic Games?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Each country’s National Olympic Committee can nominate eligible athletes. Athletes must meet the qualifying standards in their respective sports.</p>
+          <p><strong>Learn More:</strong> Eligibility is based on performance, age, and adherence to international sports rules set by the International Olympic Committee (IOC).</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-question">
+          What is the Olympic motto?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>The Olympic motto is “Citius, Altius, Fortius” which means “Faster, Higher, Stronger,” representing athletes’ pursuit of excellence.</p>
+          <p><strong>Learn More:</strong> It motivates athletes to push limits, aim higher, and maintain fair play in competitions.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-question">
+          How many medals are awarded in the Olympics?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Each event awards three medals: Gold for first place, Silver for second place, and Bronze for third place.</p>
+          <p><strong>Learn More:</strong> Medal counts are also used to rank countries in the Olympic medal table.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-question">
+          When and where will the next Olympic Games take place?
+          <span class="toggle-btn">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>The Olympic Games are held every 4 years. The latest schedule and host country information are available on the official Olympic website.</p>
+          <p><strong>Learn More:</strong> Hosting countries are chosen years in advance, and they prepare world-class stadiums, villages, and sports infrastructure for athletes and visitors.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    
+
+<footer class="olympic-footer">
+  <div class="footer-wrapper">
+
+    <!-- Logo -->
+    <div class="footer-brand">
+      <h2>◯‍◯‍◯‍◯‍◯ OLYMPIC</h2>
+    </div>
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h3>Olympic Games</h3>
+      <a href="#">Milano Cortina 2026</a>
+      <a href="#">Results & Medals</a>
+      <a href="#">Replays & Highlights</a>
+      <a href="#">All Olympic Games</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Olympic Channel</h3>
+      <a href="#">TV Channel</a>
+      <a href="#">Live Events</a>
+      <a href="#">Original Series</a>
+      <a href="#">Corporate</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>News</h3>
+      <a href="#">Podcast</a>
+      <a href="#">Topics</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="#">Athletes</a>
+      <a href="#">Sports</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Links -->
+  <div class="footer-bottom">
+    <a href="#">International Olympic Committee</a>
+    <a href="#">Museum</a>
+    <a href="#">Shop</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Centre</a>
+    <a href="#">Sitemap</a>
+    <a href="#">Careers</a>
+  </div>
+</footer>
+
+
+
+<script>
+const faqCards = document.querySelectorAll('.faq-card');
+
+faqCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const answer = card.querySelector('.faq-answer');
+    const toggle = card.querySelector('.toggle-btn');
+
+    if (answer.style.maxHeight) {
+      answer.style.maxHeight = null;
+      answer.style.paddingTop = '0';
+      toggle.textContent = '+';
+    } else {
+      answer.style.maxHeight = answer.scrollHeight + "px";
+      answer.style.paddingTop = '10px';
+      toggle.textContent = '−';
+    }
+  });
+});
+</script>
+</body>
+</html>

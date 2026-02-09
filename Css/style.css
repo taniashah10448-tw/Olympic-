@@ -1,0 +1,46 @@
+/* ===== Global ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #B8F1B0, #6AECE1;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    padding: 10px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+/* Nav links */
+.navbar-nav .nav-link {
+    font-weight: 600;
+    color: #000000 !important;
+    margin: 0 10px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: #000000;
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.dropdown-item:hover {
+    background: #edbfbf;
+    color: rgb(48, 46, 46);
+}
+

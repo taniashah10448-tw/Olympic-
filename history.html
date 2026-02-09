@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<title>Olympic History | 2026 Edition</title>
+<style>
+     /* =====================
+   GLOBAL
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8fefe;
+    color: #055B5C;
+}
+
+  
+
+/* ================== NAVBAR ================== */
+.navbar {
+  background-color: #055B5C !important;
+  padding: 12px 20px;
+}
+
+.navbar img {
+  border-radius: 50%;
+}
+
+.navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #6EC6CA !important;
+}
+
+.dropdown-menu {
+  background-color: #08979D;
+  border: none;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #fff;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #6EC6CA;
+  color: #055B5C;
+}
+/* ================= FOOTER ================= */
+.olympic-footer {
+  background: #055B5C;
+  color: #ffffff;
+  padding: 40px 20px 20px;
+}
+
+.footer-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.footer-brand h2,
+.footer-col h3 {
+  color: #6EC6CA;
+}
+
+.footer-col a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #6EC6CA;
+}
+
+.footer-bottom {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #08979D;
+  text-align: center;
+}
+
+.footer-bottom a {
+  color: #fff;
+  margin: 0 8px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #6EC6CA;
+}
+
+/* -------------------- Variables -------------------- */
+:root {
+  --dark: #055B5C;
+  --primary: #08979D;
+  --accent: #6EC6CA;
+  --light-bg: #f5fafd;
+  --card-bg: #ffffff;
+}
+
+/* -------------------- Global -------------------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--light-bg);
+  color: var(--dark);
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* -------------------- Header -------------------- */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+/* -------------------- History Cards -------------------- */
+.history-card {
+  background-color: var(--card-bg);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  border-left-color: var(--accent);
+}
+
+.history-card .img-placeholder {
+  flex-shrink: 0;
+  width: 200px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.history-card .img-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.history-card:hover .img-placeholder img {
+  transform: scale(1.05);
+}
+
+.history-card h2 {
+  margin: 0 0 10px 0;
+  color: var(--dark);
+  font-size: 1.5rem;
+}
+
+.history-card p {
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.history-card .learn-more {
+  text-decoration: none;
+  color: var(--card-bg);
+  background-color: var(--primary);
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.history-card .learn-more:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 992px) {
+  .history-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .history-card .img-placeholder {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  .history-card h2 {
+    font-size: 1.2rem;
+  }
+}
+ 
+    /* ================== LOGO HOVER EFFECT ================== */
+.navbar img {
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border-radius: 100px;
+}
+
+.navbar img:hover {
+  transform: scale(1.1) rotate(-3deg);
+  box-shadow: 0 8px 20px rgba(110, 198, 202, 0.6);
+}
+   
+
+</style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+     <div class="header">
+     <div class="col-12"> <img src="images/logo3.jpg" width="100px" height="100px" alt="logo"> 
+    </div>
+    </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">About us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="athletes.html">Athletes</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="news.html">News</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="events.html">Events</a></li>
+             <li><a class="dropdown-item" href="games.html">Games</a></li>
+            <li><a class="dropdown-item" href="statistics.html">Statistics</a></li> 
+            <li><a class="dropdown-item" href="history.html">History</a></li>
+            <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+          </ul>
+        </li>
+    </div>
+  </div>
+</nav>
+<header>
+    <h1>The Legacy of the Olympic Games</h1>
+    <p>Journey from Ancient Olympia to the Modern Arena</p>
+</header>
+
+<div class="container">
+    <!-- Ancient -->
+    <section class="history-card ancient">
+        <div class="img-placeholder">
+            <img src="images/history-img1.jfif" alt="Ancient Olympia Stadium">
+        </div>
+        <h2>The Ancient Era (776 BC – 393 AD)</h2>
+        <p>The original games were held in honor of Zeus. Winners were crowned with olive wreaths, achieving divine-like status in their cities.</p>
+        <a href="#" class="learn-more">Learn More</a>
+    </section>
+
+    <!-- Modern -->
+    <section class="history-card modern">
+        <div class="img-placeholder">
+            <img src="images/history-img2.jfif" alt="Modern Olympic Rings">
+        </div>
+        <h2>The Modern Revival (1896 – Present)</h2>
+        <p>The first modern Games were held in Athens in 1896. Over 200 nations now participate in the Olympics worldwide.</p>
+        <a href="#" class="learn-more">Learn More</a>
+    </section>
+
+    <!-- Paralympic -->
+    <section class="history-card paralympic">
+        <div class="img-placeholder">
+            <img src="images/history-img5.jfif" alt="Paralympic Spirit">
+        </div>
+        <h2>The Paralympic Revolution (1948 – 2026)</h2>
+        <p>The Paralympics focus on ability over disability, gaining unprecedented global coverage and recognition.</p>
+        <a href="#" class="learn-more">Learn More</a>
+    </section>
+
+    <!-- Future / Digital -->
+    <section class="history-card future">
+        <div class="img-placeholder">
+            <img src="images/history-img4.jfif" alt="Winter Sports and Tech">
+        </div>
+        <h2>The Digital & Equal Era (2020 – 2026)</h2>
+        <p>The Olympics embrace sustainability, technology, and gender equality while introducing new sports like Skimo.</p>
+        <a href="#" class="learn-more">Learn More</a>
+    </section>
+    <div class="container">
+   
+    <!-- Women in Olympics -->
+    <section class="history-card modern">
+        <div class="img-placeholder">
+            <img src="images/history-img6.jfif" alt="Women Athletes">
+        </div>
+        <h2>Women in the Olympics (1900 – Present)</h2>
+        <p>Women first participated in 1900. Over the decades, female athletes have achieved full gender parity, breaking barriers across all sports.</p>
+        <a href="#" class="learn-more">Learn More</a>
+    </section>
+
+    <!-- Global Expansion & Technology -->
+    <section class="history-card future">
+        <div class="img-placeholder">
+            <img src="images/history-img3.jfif" alt="Global Olympics Tech">
+        </div>
+        <h2>Global Expansion & Technology (1980 – 2026)</h2>
+        <p>The Olympics have embraced digital media, AI technology, and sustainable infrastructure, connecting fans globally and modernizing every aspect of the Games.</p>
+        <a href="#" class="learn-more">Learn More</a>
+    </section>
+</div>
+
+</div>
+
+<footer class="olympic-footer">
+  <div class="footer-wrapper">
+
+    <!-- Logo -->
+    <div class="footer-brand">
+      <h2>◯‍◯‍◯‍◯‍◯ OLYMPIC</h2>
+    </div>
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h3>Olympic Games</h3>
+      <a href="#">Milano Cortina 2026</a>
+      <a href="#">Results & Medals</a>
+      <a href="#">Replays & Highlights</a>
+      <a href="#">All Olympic Games</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Olympic Channel</h3>
+      <a href="#">TV Channel</a>
+      <a href="#">Live Events</a>
+      <a href="#">Original Series</a>
+      <a href="#">Corporate</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>News</h3>
+      <a href="#">Podcast</a>
+      <a href="#">Topics</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="#">Athletes</a>
+      <a href="#">Sports</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Links -->
+  <div class="footer-bottom">
+    <a href="#">International Olympic Committee</a>
+    <a href="#">Museum</a>
+    <a href="#">Shop</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Centre</a>
+    <a href="#">Sitemap</a>
+    <a href="#">Careers</a>
+  </div>
+</footer>
+
+
+</body>
+</html>

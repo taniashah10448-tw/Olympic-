@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+   <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+  
+
+<title>Olympic Games Fun Zone</title>
+<body>
+<style>
+    
+  /* =====================
+   GLOBAL RESET
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #055B5C, #08979D);
+  color: white;
+  min-height: 100vh;
+}
+
+/* ================== NAVBAR ================== */
+.navbar {
+  background-color: #055B5C !important;
+  padding: 12px 20px;
+}
+
+.navbar img {
+  border-radius: 50%;
+}
+
+.navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #6EC6CA !important;
+}
+
+.dropdown-menu {
+  background-color: #08979D;
+  border: none;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #fff;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #6EC6CA;
+  color: #055B5C;
+}/* ================== NAVBAR ================== */
+.navbar {
+  background-color: #055B5C !important;
+  padding: 12px 20px;
+}
+
+.navbar img {
+  border-radius: 50%;
+}
+
+.navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #6EC6CA !important;
+}
+
+.dropdown-menu {
+  background-color: #08979D;
+  border: none;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #fff;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #6EC6CA;
+  color: #055B5C;
+}
+
+/* =====================
+   HEADINGS + SCORE
+===================== */
+h1 {
+  text-align: center;
+  margin: 30px 0 10px;
+  color: #ffffff;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #6EC6CA;
+}
+
+#score {
+  background: #6EC6CA;
+  color: #055B5C;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* =====================
+   PUZZLE GAME
+===================== */
+.puzzle,
+.rings {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.slot {
+  width: 90px;
+  height: 90px;
+  border: 3px dashed #6EC6CA;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+
+.ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  cursor: grab;
+  transition: 0.3s;
+  border: 7px solid;
+}
+
+.ring:hover {
+  transform: scale(1.15);
+}
+
+.blue { border-color: #0085C7; }
+.yellow { border-color: #F4C300; }
+.black { border-color: #000; }
+.green { border-color: #009F3D; }
+.red { border-color: #DF0024; }
+
+#result {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 15px;
+  color: #6EC6CA;
+}
+
+/* =====================
+   RUNNER GAME
+===================== */
+.track {
+  position: relative;
+  max-width: 600px;
+  height: 120px;
+  margin: 40px auto;
+  background: linear-gradient(90deg, #6EC6CA, #08979D);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+#runner {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  font-size: 40px;
+  transition: 0.15s;
+}
+
+.finish {
+  position: absolute;
+  right: 15px;
+  top: 40px;
+  font-size: 36px;
+}
+
+#winMsg {
+  text-align: center;
+  font-size: 22px;
+  color: #6EC6CA;
+  margin-bottom: 40px;
+}
+
+/* =====================
+   FOOTER
+===================== */
+.olympic-footer {
+  background: #055B5C;
+  padding: 50px 20px 20px;
+}
+
+.footer-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 30px;
+}
+
+.footer-brand h2 {
+  color: #6EC6CA;
+}
+
+.footer-col h3 {
+  color: #6EC6CA;
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin: 6px 0;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #6EC6CA;
+  padding-left: 6px;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin-top: 25px;
+  padding-top: 15px;
+}
+
+.footer-bottom a {
+  color: white;
+  margin: 0 8px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #6EC6CA;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .track {
+    height: 100px;
+  }
+
+  #runner,
+  .finish {
+    font-size: 32px;
+    top: 35px;
+  }
+
+  .slot {
+    width: 70px;
+    height: 70px;
+  }
+
+  .ring {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+   /* Reset */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #055B5C, #08979D);
+  color: white;
+  text-align: center;
+}
+
+/* Headings */
+h1 {
+  margin-top: 20px;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+h2 {
+  font-weight: normal;
+}
+
+/* Score text */
+span {
+  color: #6EC6CA;
+  font-weight: bold;
+}
+
+/* Power Meter */
+.meter {
+  width: 90%;
+  max-width: 420px;
+  height: 26px;
+  margin: 20px auto;
+  background: rgba(255, 255,)
+}
+
+   /* ===== Reset & Body ===== */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #055B5C, #08979D);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ===== Headings ===== */
+h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  margin: 20px 0 10px;
+  color: #6EC6CA;
+}
+
+h2 {
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+span {
+  font-weight: bold;
+  color: #6EC6CA;
+}
+
+/* ===== Buttons ===== */
+button {
+  background: #6EC6CA;
+  color: #055B5C;
+  border: none;
+  padding: 12px 25px;
+  margin: 10px 5px;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: #ffffff;
+  color: #055B5C;
+  transform: scale(1.05);
+}
+
+ 
+    /* ================== LOGO HOVER EFFECT ================== */
+.navbar img {
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border-radius: 100px;
+}
+
+.navbar img:hover {
+  transform: scale(1.1) rotate(-3deg);
+  box-shadow: 0 8px 20px rgba(110, 198, 202, 0.6);
+}
+   
+
+
+      
+
+
+</style>
+</head>
+<body>
+      
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+     <div class="header">
+     <div class="col-12"> <img src="images/logo3.jpg" width="100px" height="100px" alt="logo"> 
+    </div>
+    </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">About us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="athletes.html">Athletes</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="news.html">News</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="events.html">Events</a></li>
+             <li><a class="dropdown-item" href="games.html">Games</a></li>
+            <li><a class="dropdown-item" href="statistics.html">Statistics</a></li> 
+            <li><a class="dropdown-item" href="history.html">History</a></li>
+            <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+          </ul>
+        </li>
+    </div>
+  </div>
+</nav>
+
+   <h1>Olympic Fun Zone</h1>
+          
+        <h2>Score: <span id="score">0</span></h2>
+
+    
+         <h1>🧩 Olympic Drag & Drop Puzzle</h1>
+
+<div class="puzzle">
+  <div class="slot" data-color="blue"></div>
+  <div class="slot" data-color="yellow"></div>
+  <div class="slot" data-color="black"></div>
+  <div class="slot" data-color="green"></div>
+  <div class="slot" data-color="red"></div>
+</div>
+
+<div class="rings">
+  <div class="ring blue" draggable="true" id="blue"></div>
+  <div class="ring yellow" draggable="true" id="yellow"></div>
+  <div class="ring black" draggable="true" id="black"></div>
+  <div class="ring green" draggable="true" id="green"></div>
+  <div class="ring red" draggable="true" id="red"></div>
+</div>
+
+<h2 id="result"></h2>
+
+
+<h2 id="winMsg"></h2>
+
+
+   <h1>🧠 Olympic Quiz</h1>
+<h2>Score: <span id="quizScore">0</span></h2>
+
+<div id="quizBox"></div>
+<button onclick="nextQ()">Next</button>
+
+<h2 id="medal"></h2>
+
+
+
+ <script src="game.js"></script>
+  <script>
+  
+/* =====================
+   SCORE SYSTEM
+===================== */
+let score = 0;
+const scoreBox = document.getElementById("score");
+
+/* =====================
+   PUZZLE ORDER
+===================== */
+const correctOrder = ["blue", "yellow", "black", "green", "red"];
+let userOrder = ["blue" ,"yellow" ,"black", "green" , "red" ];
+
+/* =====================
+   DRAG & DROP PUZZLE
+===================== */
+const rings = document.querySelectorAll(".ring");
+const slots = document.querySelectorAll(".slot");
+const result = document.getElementById("result");
+
+// Drag start
+rings.forEach(ring => {
+  ring.addEventListener("dragstart", e => {
+    e.dataTransfer.setData("color", ring.id);
+  });
+});
+
+// Allow drop
+slots.forEach(slot => {
+  slot.addEventListener("dragover", e => e.preventDefault());
+
+  slot.addEventListener("drop", e => {
+    const color = e.dataTransfer.getData("color");
+
+    // correct slot + empty slot
+    if (slot.dataset.color === color && slot.children.length === 0) {
+      slot.appendChild(document.getElementById(color));
+      userOrder.push(color);
+
+      // Check puzzle completion
+      if (userOrder.length === correctOrder.length) {
+        if (JSON.stringify(userOrder) === JSON.stringify(correctOrder)) {
+          result.innerText = "🎉 Puzzle Complete! Olympic Champion!";
+          score += 10;
+          scoreBox.innerText = score;
+        } else {
+          result.innerText = "❌ Wrong Order! Try Again";
+        }
+      }
+    }
+  });
+});
+
+  
+     // ===== QUIZ GAME =====
+const quiz = [
+  { q: "Olympics started in which country?", options: ["Italy", "Greece", "France"], ans: 1 },
+  { q: "Olympic symbol has how many rings?", options: ["4", "5", "6"], ans: 1 },
+  { q: "Which sport uses a javelin?", options: ["Archery", "Athletics", "Swimming"], ans: 1 }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+
+const quizBox = document.getElementById("quizBox");
+const quizScoreBox = document.getElementById("quizScore");
+const medalBox = document.getElementById("medal");
+
+function loadQ() {
+  const q = quiz[quizIndex];
+  quizBox.innerHTML = `<h3>${q.q}</h3>`;
+  q.options.forEach((opt, i) => {
+    quizBox.innerHTML += `<button onclick="checkAnswer(${i})">${opt}</button><br><br>`;
+  });
+}
+
+function checkAnswer(i) {
+  if (i === quiz[quizIndex].ans) {
+    quizScore += 10;
+    quizScoreBox.innerText = quizScore;
+  }
+}
+
+function nextQ() {
+  quizIndex++;
+  if (quizIndex < quiz.length) {
+    loadQ();
+  } else {
+    if (quizScore >= 25) medalBox.innerText = "🥇 GOLD MEDAL!";
+    else if (quizScore >= 15) medalBox.innerText = "🥈 SILVER MEDAL!";
+    else medalBox.innerText = "🥉 BRONZE MEDAL!";
+    quizBox.innerHTML = "";
+  }
+}
+
+loadQ();
+
+
+
+
+  </script>
+   
+
+
+
+
+
+
+   <footer class="olympic-footer">
+  <div class="footer-wrapper">
+
+    <!-- Logo -->
+    <div class="footer-brand">
+      <h2>◯‍◯‍◯‍◯‍◯ OLYMPIC</h2>
+    </div>
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h3>Olympic Games</h3>
+      <a href="#">Milano Cortina 2026</a>
+      <a href="#">Results & Medals</a>
+      <a href="#">Replays & Highlights</a>
+      <a href="#">All Olympic Games</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Olympic Channel</h3>
+      <a href="#">TV Channel</a>
+      <a href="#">Live Events</a>
+      <a href="#">Original Series</a>
+      <a href="#">Corporate</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>News</h3>
+      <a href="#">Podcast</a>
+      <a href="#">Topics</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="#">Athletes</a>
+      <a href="#">Sports</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Links -->
+  <div class="footer-bottom">
+    <a href="#">International Olympic Committee</a>
+    <a href="#">Museum</a>
+    <a href="#">Shop</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Centre</a>
+    <a href="#">Sitemap</a>
+    <a href="#">Careers</a>
+  </div>
+</footer>
+
+      
+</body>
+</html>

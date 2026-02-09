@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <title>Document</title>
+
+</head>
+<body>
+    <style>
+       /* =====================
+   GLOBAL
+===================== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5fafa;
+  margin: 0;
+}
+
+/* ================== NAVBAR ================== */
+.navbar {
+  background-color: #055B5C !important;
+  padding: 12px 20px;
+}
+
+
+.navbar img {
+  border-radius: 50%;
+}
+
+.navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #6EC6CA !important;
+}
+
+.dropdown-menu {
+  background-color: #08979D;
+  border: none;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #fff;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #6EC6CA;
+  color: #055B5C;
+}
+/* =====================
+   FOOTER
+===================== */
+.olympic-footer {
+  background: #055B5C;
+  color: #fff;
+  padding: 50px 20px 20px;
+  
+}
+
+.footer-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-brand h2 {
+  color: #6EC6CA;
+}
+
+.footer-col h3 {
+  margin-bottom: 12px;
+  color: #6EC6CA;
+}
+
+.footer-col a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.footer-col a:hover {
+  color: #6EC6CA;
+}
+
+/* Bottom Footer */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+}
+
+.footer-bottom a {
+  color: #fff;
+  margin: 0 10px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #6EC6CA;
+}
+  
+    /* ================== LOGO HOVER EFFECT ================== */
+.navbar img {
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border-radius: 100px;
+}
+
+.navbar img:hover {
+  transform: scale(1.1) rotate(-3deg);
+  box-shadow: 0 8px 20px rgba(110, 198, 202, 0.6);
+}
+  
+  /* ATHLETES SECTION */
+.athletes-section {
+     text-align: center;
+}
+
+/* Section Heading */
+.athletes-section h1 {
+    color: #055B5C;
+    font-size: 42px;
+    margin-bottom: 50px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* Grid Layout */
+.athletes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Athlete Card */
+.athlete-card {
+    background: #6EC6CA;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+    cursor: pointer;
+   
+}
+
+/* Hover Effect */
+.athlete-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    background: #08979D;
+}
+
+/* Athlete Image */
+.athlete-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    transition: transform 0.4s ease;
+}
+
+/* Image Zoom on Hover */
+.athlete-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Athlete Name */
+.athlete-card h3 {
+    color: #055B5C;
+    font-size: 20px;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+/* Country & Sport */
+.athlete-card p {
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Hover Text Color */
+.athlete-card:hover h3 {
+    color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .athletes-section h1 {
+        font-size: 32px;
+    }
+}
+
+
+   
+
+   </style>                                  
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+     <div class="header">
+     <div class="col-12"> <img src="images/logo3.jpg" width="100px" height="100px" alt="logo"> 
+    </div>
+    </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">About us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="athletes.html">Athletes</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="news.html">News</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="events.html">Events</a></li>
+             <li><a class="dropdown-item" href="games.html">Games</a></li>
+            <li><a class="dropdown-item" href="statistics.html">Statistics</a></li> 
+            <li><a class="dropdown-item" href="history.html">History</a></li>
+            <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+          </ul>
+        </li>
+    </div>
+  </div>
+</nav>
+
+<section class="athletes-section">
+    <h1>ATHLETES</h1>
+
+    <div class="athletes-grid">
+
+        <div class="athlete-card">
+            <img src="images/ath-img1.jfif" alt="Simone Biles">
+            <h3>Simone Biles</h3>
+            <p>USA · Gymnastics</p>
+        </div>
+          
+        <div class="athlete-card">
+            <img src="images/ath-img2.jfif" alt="LeBron James">
+            <h3>LeBron James</h3>
+            <p>USA · Basketball</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img3.jfif" alt="Coco Gauff">
+            <h3>Coco Gauff</h3>
+            <p>USA · Tennis</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img4.jfif" alt="Armand Duplantis">
+            <h3>Armand Duplantis</h3>
+            <p>SWE · Athletics</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img5.jfif" alt="Noah Lyles">
+            <h3>Noah Lyles</h3>
+            <p>USA · Athletics</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img6.jfif" alt="Mikaela Shiffrin">
+            <h3>Mikaela Shiffrin</h3>
+            <p>USA · Alpine Ski</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img7.jfif" alt="Neeraj Chopra">
+            <h3>Neeraj Chopra</h3>
+            <p>IND · Athletics</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img8.jfif" alt="Novak Djokovic">
+            <h3>Novak Djokovic</h3>
+            <p>SRB · Tennis</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img9.jfif" alt="Leon Marchand">
+            <h3>Leon Marchand</h3>
+            <p>FRA · Swimming</p>
+        </div>
+
+        <div class="athlete-card">
+            <img src="images/ath-img10.jfif" alt="Sky Brown">
+            <h3>Sky Brown</h3>
+            <p>GBR · Skateboarding</p>
+        </div>
+    </div>
+</section>
+
+
+    <footer class="olympic-footer">
+  <div class="footer-wrapper">
+
+    <!-- Logo -->
+    <div class="footer-brand">
+      <h2>◯‍◯‍◯‍◯‍◯ OLYMPIC</h2>
+    </div>
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h3>Olympic Games</h3>
+      <a href="#">Milano Cortina 2026</a>
+      <a href="#">Results & Medals</a>
+      <a href="#">Replays & Highlights</a>
+      <a href="#">All Olympic Games</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Olympic Channel</h3>
+      <a href="#">TV Channel</a>
+      <a href="#">Live Events</a>
+      <a href="#">Original Series</a>
+      <a href="#">Corporate</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>News</h3>
+      <a href="#">Podcast</a>
+      <a href="#">Topics</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="#">Athletes</a>
+      <a href="#">Sports</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Links -->
+  <div class="footer-bottom">
+    <a href="#">International Olympic Committee</a>
+    <a href="#">Museum</a>
+    <a href="#">Shop</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Centre</a>
+    <a href="#">Sitemap</a>
+    <a href="#">Careers</a>
+  </div>
+</footer>
+
+</body>
+</html>
